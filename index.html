@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boom & Crash Scanner</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--muted:#9aabc5;--line:#283550;--accent:#56d6bd}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1020,#101b2c);color:#eef4ff;font-family:system-ui,Arial}
+main{max-width:1100px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:24px;margin:5px 0}.sub,.muted{color:var(--muted);font-size:13px}
+.status{padding:8px 12px;border:1px solid var(--line);border-radius:20px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}
+select,button{background:#202d46;color:white;border:1px solid #3a4a68;padding:11px 13px;border-radius:10px;font:inherit}
+button{cursor:pointer}button.primary{background:#126b60;border-color:#238e7f}
+.big{font-size:25px;font-weight:700;margin-top:5px}.positive{color:#5be0ad}.negative{color:#ff8e91}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}
+.metric{background:#10182a;padding:11px;border-radius:10px}.metric b{display:block;font-size:18px;margin-top:5px}
+.signal{font-size:20px;font-weight:700}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.level{background:#10182a;padding:10px;border-radius:9px;text-align:center}.level b{display:block;margin-top:5px}
+.notice{border-right:3px solid #e0b65b;background:#2b2517;padding:12px;border-radius:8px;color:#f2dfb4;font-size:13px;line-height:1.7}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:right;font-size:13px}
+@media(max-width:600px){main{padding:12px}.levels{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body><main>
+<div class="top"><div><h1>بوت مراقبة Boom & Crash</h1><div class="sub">نسخة تجريبية للتحليل والمحاكاة — لا تنفذ صفقات حقيقية</div></div><div id="status" class="status">جاري الاتصال…</div></div>
+<div class="notice" style="margin-top:16px">تنبيه: هذه النسخة تفحص الأسعار وتحسب المؤشرات وتعرض إشارة تعليمية فقط. زر المحاكاة لا يرسل أوامر إلى حساب Deriv ولا يستخدم أموالاً حقيقية. لا يوجد ضمان للربح.</div>
+<div class="grid">
+ <section class="panel"><label>اختر سوق Boom أو Crash المتاح</label><select id="symbol" style="width:100%"><option>جاري تحميل الأسواق…</option></select><div style="margin-top:12px"><button id="watch" class="primary">بدء المراقبة</button></div></section>
+ <section class="panel"><label>السعر الأخير</label><div id="price" class="big">—</div><div id="time" class="muted">بانتظار البيانات</div></section>
+ <section class="panel"><label>قرار المحرك الفني</label><div id="signal" class="signal">انتظار البيانات</div><div id="confidence" class="muted">لا توجد صفقة فعلية</div></section>
+</div>
+<section class="panel"><h3>المؤشرات الفنية</h3><div class="metrics" id="metrics"></div></section>
+<section class="panel" style="margin-top:12px"><h3>مستويات فيبوناتشي — آخر 100 سعر</h3><div class="levels" id="fib"></div></section>
+<section class="panel" style="margin-top:12px"><h3>المحاكاة الورقية</h3><p class="muted">تسجيل إشارة افتراضية لأغراض الاختبار فقط، لا يوجد تنفيذ في حسابك.</p><button id="paper" class="primary">تسجيل صفقة افتراضية عند الإشارة</button><div id="paperResult" class="muted" style="margin-top:10px">لا توجد صفقة افتراضية مفتوحة.</div></section>
+</main>
+<script src="/app.js"></script></body></html>
