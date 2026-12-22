@@ -1,0 +1,13 @@
+{
+  "name": "boom-crash-ai-bot-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo-only Boom and Crash market scanner with technical indicators and Fibonacci",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}
